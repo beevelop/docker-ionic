@@ -22,3 +22,14 @@ updates:
       docker:
         patterns:
           - "*"
+  - package-ecosystem: "npm"
+    directory: "/tests/fixture"
+    schedule:
+      interval: "weekly"
+    groups:
+      smoke-fixture:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
