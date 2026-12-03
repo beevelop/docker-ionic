@@ -1,47 +1,50 @@
-![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/beevelop/docker-ionic/docker.yml?style=for-the-badge)
-![Docker Pulls](https://img.shields.io/docker/pulls/beevelop/ionic.svg?style=for-the-badge)
-![Docker Stars](https://img.shields.io/docker/stars/beevelop/ionic?style=for-the-badge)
-![Docker Image Size (tag)](https://img.shields.io/docker/image-size/beevelop/ionic/latest?style=for-the-badge)
-![License](https://img.shields.io/github/license/beevelop/docker-ionic?style=for-the-badge)
-[![GitHub release](https://img.shields.io/github/release/beevelop/docker-ionic.svg?style=for-the-badge)](https://github.com/beevelop/docker-ionic/releases)
-![GitHub Release Date](https://img.shields.io/github/release-date/beevelop/docker-ionic?style=for-the-badge)
-![CalVer](https://img.shields.io/badge/CalVer-YYYY.MM.MICRO-22bfda.svg?style=for-the-badge)
-[![Beevelop](https://img.shields.io/badge/-%20Made%20with%20%F0%9F%8D%AF%20by%20%F0%9F%90%9Dvelop-blue.svg?style=for-the-badge)](https://beevelop.com)
+[![Docker Image workflow](https://img.shields.io/github/actions/workflow/status/beevelop/docker-ionic/docker.yml?branch=latest)](https://github.com/beevelop/docker-ionic/actions/workflows/docker.yml)
+[![Docker Hub pulls](https://img.shields.io/docker/pulls/beevelop/ionic)](https://hub.docker.com/r/beevelop/ionic)
+[![GitHub release](https://img.shields.io/github/v/release/beevelop/docker-ionic)](https://github.com/beevelop/docker-ionic/releases)
 
-# Docker Ionic Framework - Modern Mobile App Development
+# Docker Ionic Framework
 
-> Complete Ionic v7.2.1 development environment with Cordova, Android SDK 15, and Node.js v22 for building high-performance mobile applications.
+Build Ionic apps for Android in a `linux/amd64` container with Ionic CLI 7.2.1, Node.js 24, and the toolchain for Capacitor 9. Capacitor builds use JDK 21, Android SDK Platform 37.0, and Build-Tools 37.0.0. Existing Cordova builds use the parent image's JDK 17 through `CORDOVA_JAVA_HOME`. [Capacitor 9 migration guide](https://capacitorjs.com/docs/updating/9-0) · [Beevelop Cordova image](https://github.com/beevelop/docker-cordova)
 
-## What's Included
+Your app supplies its own Ionic Framework and Capacitor packages. CI builds an Ionic React 9 app with Capacitor 9.0.0 and verifies that the Android debug APK exists.
 
-**Based on the latest Cordova with Android 15 and Node.js v22**
+## Use the image
 
-## Usage
-
-### Pull and Run
-
-```bash
-# Pull the latest release
-docker pull beevelop/ionic:v2025.08.1
-
-# Run interactively
-docker run --rm -it beevelop/ionic:v2025.08.1 bash
-
-# Build from source
-docker build -t beevelop/ionic github.com/beevelop/docker-ionic
+```sh
+docker pull --platform linux/amd64 beevelop/ionic:latest
+docker run --rm -it --platform linux/amd64 beevelop/ionic:latest bash
 ```
 
-### Use as Base Image
+From a Capacitor project with an `android/` directory, install the locked dependencies, build the web assets, sync Android, and compile a debug APK.
 
-```Dockerfile
-FROM beevelop/ionic:v2025.08.1
+```sh
+docker run --rm --platform linux/amd64 \
+  --user "$(id -u):$(id -g)" \
+  --env HOME=/tmp --env GRADLE_USER_HOME=/tmp/.gradle \
+  --env npm_config_cache=/tmp/.npm \
+  --mount "type=bind,source=$PWD,target=/app" --workdir /app \
+  beevelop/ionic:latest bash -c \
+  'npm ci && ionic build --no-interactive && npx --no-install cap sync android && (cd android && ./gradlew --no-daemon assembleDebug)'
 ```
 
-## CI
+The APK is written to `android/app/build/outputs/apk/debug/`. For repeatable CI builds, use a specific `vYYYY.MM.MICRO` release tag or its digest from [Docker Hub tags](https://hub.docker.com/r/beevelop/ionic/tags).
 
-Pull requests build the Docker image without logging in to Docker Hub or pushing
-images. Pushes to `latest`, version tags matching `v*.*.*`, and scheduled runs log
-in and publish images.
+## Build and verify locally
+
+From this repository, build the image and run the same Ionic and Capacitor build as CI.
+
+```sh
+docker buildx build --platform linux/amd64 --load -t ionic:local .
+docker run --rm --env CI=true \
+  --mount "type=bind,source=$PWD/tests,target=/tests,readonly" \
+  ionic:local bash /tests/smoke.sh
+```
+
+The Dockerfile pins the upstream Cordova image digest. To test a newer local parent, add `--build-arg BASE_IMAGE=cordova:local` using the default Docker builder. Dependabot proposes updated upstream digests after they appear on Docker Hub.
+
+## Publishing
+
+Pull requests build the image and compile the smoke APK with read-only GitHub permissions. Successful pushes to `latest` publish `beevelop/ionic:latest`. Version tags matching `v*.*.*` publish that tag and `latest`. The daily scheduled run publishes `nightly`. Published images include an SBOM and provenance attestation.
 
 ---
 

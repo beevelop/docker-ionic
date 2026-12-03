@@ -1,0 +1,7 @@
+{
+  "name": "Smoke",
+  "type": "react",
+  "integrations": {
+    "capacitor": {}
+  }
+}
