@@ -52,9 +52,20 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=ionic-linux-amd64
           cache-to: ${{ github.event_name != 'pull_request' && 'type=gha,scope=ionic-linux-amd64,mode=min,ignore-error=true' || '' }}
+      - name: Cache Gradle smoke dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ${{ runner.temp }}/ionic-gradle/caches
+            ${{ runner.temp }}/ionic-gradle/wrapper
+          key: ionic-smoke-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('tests/**') }}
+          restore-keys: ionic-smoke-${{ runner.os }}-${{ runner.arch }}-
       - name: Build Android smoke APK
         run: |
-          docker run --rm --env CI=true \
+          mkdir -p "$RUNNER_TEMP/ionic-gradle"
+          docker run --rm --user "$(id -u):$(id -g)" \
+            --env CI=true --env HOME=/tmp --env GRADLE_USER_HOME=/gradle-cache \
+            --mount "type=bind,source=${RUNNER_TEMP}/ionic-gradle,target=/gradle-cache" \
             --mount "type=bind,source=${GITHUB_WORKSPACE}/tests,target=/tests,readonly" \
             "$IMAGE:smoke" bash /tests/smoke.sh
       - name: Log in to Docker Hub

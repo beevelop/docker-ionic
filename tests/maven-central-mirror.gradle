@@ -1,0 +1,12 @@
+import org.gradle.api.artifacts.repositories.MavenArtifactRepository
+
+// Google Cloud's documented Maven Central mirror for the smoke test retry.
+gradle.beforeProject { project ->
+    [project.buildscript.repositories, project.repositories].each { repositories ->
+        repositories.withType(MavenArtifactRepository).configureEach {
+            if (url?.host == 'repo.maven.apache.org' && url.path in ['/maven2', '/maven2/']) {
+                url = URI.create('https://maven-central.storage-download.googleapis.com/maven2/')
+            }
+        }
+    }
+}
