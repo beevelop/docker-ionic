@@ -19,6 +19,7 @@ updates:
       prefix: "chore(deps): "
     open-pull-requests-limit: 1
     cooldown:
+      default-days: 3
       exclude:
         - "beevelop/cordova"
     groups:
