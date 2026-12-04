@@ -63,11 +63,11 @@ jobs:
       - name: Build Android smoke APK
         run: |
           mkdir -p "$RUNNER_TEMP/ionic-gradle"
-          docker run --rm --user "$(id -u):$(id -g)" \
-            --env CI=true --env HOME=/tmp --env GRADLE_USER_HOME=/gradle-cache \
+          docker run --rm --env CI=true --env GRADLE_USER_HOME=/gradle-cache \
             --mount "type=bind,source=${RUNNER_TEMP}/ionic-gradle,target=/gradle-cache" \
             --mount "type=bind,source=${GITHUB_WORKSPACE}/tests,target=/tests,readonly" \
             "$IMAGE:smoke" bash /tests/smoke.sh
+          sudo chown -hR -- "$(id -u):$(id -g)" "$RUNNER_TEMP/ionic-gradle"
       - name: Log in to Docker Hub
         if: github.event_name != 'pull_request'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
