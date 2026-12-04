@@ -73,6 +73,8 @@ Pull requests build the image and compile the smoke APK with read-only GitHub pe
 
 ---
 
+Historical image hierarchy
+
 ![Beevelop's Docker Image Hierarchy](https://gist.githubusercontent.com/beevelop/b0cddab7209a683c77560d06ff00bc8e/raw/15429ee1d02e2c4dc019b760ca8c7ceff5911b82/hierarchy.png)
 
 ### Use tags where possible, because
