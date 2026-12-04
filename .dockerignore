@@ -1,2 +1,4 @@
 *
 !Dockerfile
+!compat/
+!compat/*.cjs

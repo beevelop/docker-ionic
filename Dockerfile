@@ -44,6 +44,15 @@ RUN set -eu; \
         sdkmanager --install "build-tools;${CAPACITOR_ANDROID_BUILD_TOOLS_VERSION}" "platforms;${CAPACITOR_ANDROID_PLATFORM_VERSION}"; \
     fi
 
+# Keep the CLI dependency override in its own npm project.
 RUN --mount=type=cache,target=/root/.npm,sharing=locked \
-    npm install --global --no-audit --no-fund "@ionic/cli@${IONIC_VERSION}" && \
+    --mount=type=bind,source=compat/ionic-tar.cjs,target=/tmp/ionic-tar.cjs,readonly \
+    mkdir -p /opt/ionic-cli && \
+    cd /opt/ionic-cli && \
+    printf '{"private":true}\n' > package.json && \
+    npm pkg set "dependencies.@ionic/cli=${IONIC_VERSION}" "overrides.@ionic/cli.tar=8.1.2" && \
+    npm install --omit=dev --no-audit --no-fund && \
+    node /tmp/ionic-tar.cjs && \
+    cd node_modules/@ionic/cli && \
+    npm link --offline --no-audit --no-fund && \
     test "$(ionic --version)" = "${IONIC_VERSION}"

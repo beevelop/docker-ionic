@@ -8,6 +8,7 @@ test "$(ionic --version)" = "$IONIC_VERSION"
 node --version
 java -version
 "${CORDOVA_JAVA_HOME}/bin/java" -version
+timeout 30s node /tests/verify-cli-tar.cjs "$(npm root --global)" "$workdir"
 
 cp /tests/fixture/* "$workdir/"
 cd "$workdir"
