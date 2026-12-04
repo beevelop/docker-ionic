@@ -15,5 +15,10 @@
   "devDependencies": {
     "@capacitor/cli": "9.0.0",
     "vite": "8.4.1"
+  },
+  "overrides": {
+    "@capacitor/cli": {
+      "tar": "8.1.2"
+    }
   }
 }
