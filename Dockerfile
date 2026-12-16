@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 ARG BASE_IMAGE=parent
-FROM beevelop/cordova:latest@sha256:691eb64b978427b3737cbbce92d4d0fb9eedf932f1cfa0e1a969d8155b3be1bd AS parent
+FROM beevelop/cordova:latest@sha256:98b5e9a1a37de31e1ae59d2614209b0f0ec394781a6820d1ecb086580bc6eb2c AS parent
 FROM ${BASE_IMAGE}
 
 LABEL org.opencontainers.image.title="Beevelop Ionic" \
