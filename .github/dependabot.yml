@@ -4,8 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    assignees:
+      - "beevelop"
     commit-message:
-      prefix: "chore(deps): "
+      prefix: "ci"
+      include: "scope"
     open-pull-requests-limit: 1
     groups:
       github-actions:
@@ -15,8 +18,11 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    assignees:
+      - "beevelop"
     commit-message:
-      prefix: "chore(deps): "
+      prefix: "build"
+      include: "scope"
     open-pull-requests-limit: 1
     cooldown:
       default-days: 3
@@ -30,6 +36,11 @@ updates:
     directory: "/tests/fixture"
     schedule:
       interval: "weekly"
+    assignees:
+      - "beevelop"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
     groups:
       smoke-fixture:
         patterns:
