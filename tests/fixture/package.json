@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "9.2.0",
-    "vite": "8.4.4"
+    "vite": "8.4.5"
   },
   "overrides": {
     "@capacitor/cli": {
