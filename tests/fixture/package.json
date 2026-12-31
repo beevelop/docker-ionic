@@ -6,15 +6,15 @@
     "ionic:build": "vite build"
   },
   "dependencies": {
-    "@capacitor/android": "9.2.0",
-    "@capacitor/core": "9.2.0",
-    "@ionic/react": "9.1.1",
+    "@capacitor/android": "9.2.1",
+    "@capacitor/core": "9.2.1",
+    "@ionic/react": "9.1.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "9.2.0",
-    "vite": "8.4.5"
+    "@capacitor/cli": "9.2.1",
+    "vite": "8.4.6"
   },
   "overrides": {
     "@capacitor/cli": {
